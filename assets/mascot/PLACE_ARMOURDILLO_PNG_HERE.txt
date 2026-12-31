@@ -1,0 +1,6 @@
+Copy your exact 1024x1536 transparent cyber-armadillo PNG here and rename it to:
+armourdillo_master.png
+
+Then either:
+1) Double-click "slice_character.bat" in the main folder (requires Python + pillow + numpy), OR
+2) Open index.html directly and upload the PNG inside the Studio's "Upload Exact Mascot / Avatar PNG" button (no Python required!).

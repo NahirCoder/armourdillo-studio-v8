@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArmourDillo Studio v8.0 — 2.5D/3D Cyber Mascot & Shorts Builder</title>
+  <link rel="stylesheet" href="css/studio.css" />
+</head>
+<body>
+  <aside class="controls">
+    <div class="head-row">
+      <div>
+        <h1>ArmourDillo Studio v8.0</h1>
+        <p class="sub">
+          <b>*word*</b> = accent/pill &nbsp;|&nbsp;
+          <b>_word_</b> = <i>italic</i> &nbsp;|&nbsp;
+          <b>*_word_*</b> = <i>both!</i> &nbsp;|&nbsp;
+          <b>1080×1920 @ 30fps</b>
+        </p>
+      </div>
+      <div class="head-actions">
+        <button class="btn-mini" id="randomizeBtn" type="button">🎲 Random Vibe</button>
+      </div>
+    </div>
+
+    <div class="preset-bar">
+      <select id="presetSelect" aria-label="Viral Presets">
+        <option value="">⚡ Load Quick Viral Preset...</option>
+      </select>
+      <button class="btn-mini" id="applyPresetBtn" type="button">Apply</button>
+      <button class="btn-mini" id="exportProjectBtn" type="button" title="Save settings JSON">💾 JSON</button>
+      <label class="btn-mini file-btn" title="Load settings JSON">
+        📂 Load
+        <input type="file" id="importProjectInput" accept=".json" hidden />
+      </label>
+    </div>
+
+    <div class="panel-box">
+      <div class="row">
+        <div>
+          <label>Upload Exact Mascot / Avatar PNG (Auto-Slices 14 Parts)</label>
+          <input type="file" id="avatarInput" accept="image/*" />
+          <div class="status-line" id="logoStatus">Checking saved rig...</div>
+          <div class="status-line dim" id="rigStatus"></div>
+        </div>
+        <div>
+          <label>Color Palette (32 Moods)</label>
+          <select id="themeSelect"></select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Background Animation (16 FX)</label>
+          <select id="bgAnimSelect"></select>
+        </div>
+        <div>
+          <label>Bottom Card Layout</label>
+          <select id="cardLayoutMode">
+            <option value="full" selected>Full Viral (Debate + Pills + Stats)</option>
+            <option value="debateOnly">Clean (Debate + Stats Only)</option>
+            <option value="compact">Luffy-Style Compact (Stats Only)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="mascot-box">
+      <div class="row">
+        <div>
+          <label>2.5D/3D Mascot Choreography (20 Moves)</label>
+          <select id="mascotAnimSelect"></select>
+        </div>
+        <div>
+          <label>3D Virtual Camera Shot</label>
+          <select id="cameraModeSelect"></select>
+        </div>
+      </div>
+      <div class="row" style="align-items:center;">
+        <div>
+          <label>Mascot Stage Placement</label>
+          <select id="stageModeSelect">
+            <option value="bottom" selected>Bottom Stage (V1 Safe, y=1455..1915)</option>
+            <option value="fullstage">Full Canvas Pop-Over (V4 / Intro Mode)</option>
+          </select>
+        </div>
+        <div style="padding-top:16px;">
+          <label class="check-row"><input type="checkbox" id="mascotToggle" checked /> Show 2.5D Mascot &amp; Props</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Card Glass Style</label>
+        <select id="cardStyle">
+          <option value="obsidian" selected>Dark Obsidian Glow</option>
+          <option value="grid">Cyber Pixel Grid</option>
+          <option value="pitch">Pure Pitch Black</option>
+          <option value="frosted">Smoky Frosted Glass</option>
+        </select>
+      </div>
+      <div>
+        <label>Border Frame Style (Sharp)</label>
+        <select id="borderStyle">
+          <option value="gradient" selected>Sharp Multi-Color</option>
+          <option value="brackets">Minecraft Corner Brackets</option>
+          <option value="double">Double Neon Rail</option>
+          <option value="dashed">Dashed Tech Frame</option>
+        </select>
+      </div>
+      <div>
+        <label>*Word* Style</label>
+        <select id="hookStyle">
+          <option value="glow" selected>Multi-Color Glow</option>
+          <option value="pill">Neon Pill Box</option>
+          <option value="contrast">Gold &amp; Cyan Pop</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Top-Right Badge</label>
+        <input type="text" id="badgeText" value="Unstable SMP" />
+      </div>
+      <div>
+        <label>Clip Watermark</label>
+        <input type="text" id="watermarkText" value="@Armour-Dillo" />
+      </div>
+    </div>
+
+    <label>Hook Text (*highlight*, _italic_, *_both_*)</label>
+    <textarea id="hookText">Parrot pulled off a *1,000 IQ* war play... and Theo compared him to *_ice cream_* 💀🍦</textarea>
+
+    <label>Debate Question (Hidden in Compact Mode)</label>
+    <input type="text" id="debateQuestion" value="🍦 BEST UNSTABLE DUO?" />
+
+    <div class="row">
+      <div>
+        <label>Left Vote Pill</label>
+        <input type="text" id="pillLeft" value="🦜 PARROT & THEO" />
+      </div>
+      <div>
+        <label>Right Vote Pill</label>
+        <input type="text" id="pillRight" value="😂 STAY IN SCHOOL" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Exact Length (3–60s / up to 1800 Frames)</label>
+        <input type="number" id="animDuration" value="25" min="3" max="60" step="1" />
+        <div class="dur-chips">
+          <button type="button" class="dur-chip" data-sec="17">17s</button>
+          <button type="button" class="dur-chip" data-sec="25">25s</button>
+          <button type="button" class="dur-chip" data-sec="30">30s</button>
+          <button type="button" class="dur-chip" data-sec="45">45s</button>
+          <button type="button" class="dur-chip" data-sec="60">60s</button>
+        </div>
+      </div>
+      <div>
+        <label>Counter Scale</label>
+        <select id="counterPreset">
+          <option value="viral" selected>Viral (118K → 2.18M)</option>
+          <option value="mega">Mega (450K → 6.45M)</option>
+          <option value="climb">Rising (42K → 890K)</option>
+        </select>
+      </div>
+      <div>
+        <label>Like Icon</label>
+        <select id="likeIconStyle">
+          <option value="flame" selected>🔥 Flame</option>
+          <option value="heart">❤️ Heart</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row" style="align-items:center;">
+      <div>
+        <label>FX Intensity (4GB RAM Safe)</label>
+        <select id="particleDensity">
+          <option value="45">Balanced (4GB RAM Fast)</option>
+          <option value="75" selected>High Energy (Default)</option>
+          <option value="105">Maximum Chaos</option>
+        </select>
+      </div>
+      <div style="padding-top:12px;">
+        <label class="check-row"><input type="checkbox" id="scannerToggle" checked /> Perimeter Laser Pulse</label>
+        <label class="check-row"><input type="checkbox" id="previewBgToggle" checked /> Live 30fps FX &amp; Mascot</label>
+      </div>
+    </div>
+
+    <div class="timeline-box">
+      <div class="tl-top">
+        <button type="button" class="btn-mini" id="playPauseBtn">⏸ Pause</button>
+        <button type="button" class="btn-mini" id="stepBackBtn" title="-1 frame">◀ -1f</button>
+        <button type="button" class="btn-mini" id="stepFwdBtn" title="+1 frame">+1f ▶</button>
+        <span class="tl-readout" id="timeReadout">0.00s / 25.00s</span>
+        <span class="tl-readout dim" id="frameReadout">Frame 0 / 750</span>
+      </div>
+      <input type="range" id="timelineSlider" min="0" max="750" value="0" step="1" />
+    </div>
+
+    <button class="btn btn-primary" id="downloadOverlay">⬇ Download Card Overlay (Transparent PNG for V3)</button>
+    <button class="btn btn-anim" id="downloadBgAnim">⬇ Export Animated BG + Mascot (.MP4 / 30fps Exact Frames)</button>
+    <div class="row">
+      <button class="btn btn-secondary" id="downloadBg">⬇ Static BG (PNG)</button>
+      <button class="btn btn-secondary" id="downloadFgMascot" title="Transparent Mascot Layer">⬇ Mascot Overlay (WEBM)</button>
+      <button class="btn btn-secondary" id="downloadFrameSeq" title="Save PNG frames for tools/frames_to_mp4.py">⬇ PNG Frames</button>
+    </div>
+    <button class="btn btn-stop" id="stopExportBtn" type="button">⏹ Cancel Export</button>
+
+    <div class="progress-track"><div class="progress-fill" id="recProgressBar"></div></div>
+    <div class="rec-status" id="recStatus">Ready — Shotcut Zero-Resize x=4, y=657, w=1072, h=606</div>
+
+    <div class="shotcut-box">
+      <b>Shotcut 4GB-RAM Zero-Resize Stack (1080×1920 @ 30fps, Proxy ON):</b><br/>
+      • <b>V1:</b> Exported <code>.MP4</code> (up to 60s = 1,800 exact frames, Mascot + Stats)<br/>
+      • <b>V2:</b> 16:9 Clip (<b>NO RESIZE!</b> Trim 2s front / 4s back padding)<br/>
+      • <b>V3:</b> <code>ArmourDillo-Overlay.png</code> &nbsp;|&nbsp; <b>V4:</b> 0:00.0 Callout + Meme PNGs + Captions
+    </div>
+  </aside>
+
+  <main class="preview-wrap">
+    <div class="checker">
+      <canvas id="bgCanvas" width="1080" height="1920"></canvas>
+      <canvas id="canvas" width="1080" height="1920"></canvas>
+    </div>
+  </main>
+
+  <script defer src="js/rig_assets_embedded.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/auto_slicer.js"></script>
+  <script defer src="js/camera3d.js"></script>
+  <script defer src="js/mesh25d.js"></script>
+  <script defer src="js/ui_props.js"></script>
+  <script defer src="js/actions.js"></script>
+  <script defer src="js/backgrounds.js"></script>
+  <script defer src="js/overlay.js"></script>
+  <script defer src="js/exporter.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

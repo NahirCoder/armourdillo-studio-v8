@@ -38,9 +38,12 @@
     <div class="panel-box">
       <div class="row">
         <div>
-          <label>Upload Exact Mascot / Avatar PNG (Auto-Slices 14 Parts)</label>
+          <label>Upload Channel Logo (Top-Left Circle)</label>
+          <input type="file" id="channelLogoInput" accept="image/*" />
+          <div class="status-line" id="channelLogoStatus">Logo stays separate from the 3D mascot.</div>
+          <label>Upload 3D Mascot PNG (Auto-Slices 14 Parts)</label>
           <input type="file" id="avatarInput" accept="image/*" />
-          <div class="status-line" id="logoStatus">Checking saved rig...</div>
+          <div class="status-line" id="logoStatus">Checking saved mascot rig...</div>
           <div class="status-line dim" id="rigStatus"></div>
         </div>
         <div>

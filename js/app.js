@@ -267,7 +267,6 @@ window.ArmourDillo = window.ArmourDillo || {};
       const rig = await AD.AutoSlicer.loadFromEmbedded(cached);
       if (rig) {
         state.rig = rig;
-        state.avatarImage = rig.parts.head || null;
         els.logoStatus.textContent = '✓ Saved 14-Part Exact Rig Loaded (IndexedDB)!';
         els.rigStatus.textContent = 'Auto-sliced exact ArmourDillo PNG active';
         renderOverlayNow();
